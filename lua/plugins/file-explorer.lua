@@ -1,4 +1,4 @@
-vim.pack.add({"https://github.com/stevearc/oil.nvim"})
+vim.pack.add({ "https://github.com/stevearc/oil.nvim" })
 
 require("oil").setup({
   delete_to_trash = true,
@@ -7,11 +7,11 @@ require("oil").setup({
     show_hidden = true,
   },
   keymaps = {
-      ['<C-h>'] = false,
-      ['<C-j>'] = false,
-      ['<C-k>'] = false,
-      ['<C-l>'] = false,
-    },
+    ["<C-h>"] = false,
+    ["<C-j>"] = false,
+    ["<C-k>"] = false,
+    ["<C-l>"] = false,
+  },
 })
 
 vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })

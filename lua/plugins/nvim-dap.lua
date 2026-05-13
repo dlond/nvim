@@ -74,15 +74,14 @@ end
 
 dap.configurations.python = {
   {
-  type = "debugpy";
-  request = "launch";
-  name = "Launch file";
+    type = "debugpy",
+    request = "launch",
+    name = "Launch file",
 
-  program = "${file}";
-  pythonPath = vim.fn.exepath("python");
-},
+    program = "${file}",
+    pythonPath = vim.fn.exepath("python"),
+  },
 }
-
 
 vim.keymap.set("n", "<leader>dg", [[<Cmd>DapNew<CR>]], { desc = "Start debugging" })
 vim.keymap.set("n", "<leader>db", dap.toggle_breakpoint, { desc = "Toggle breakpoint" })

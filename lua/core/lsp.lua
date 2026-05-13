@@ -2,21 +2,48 @@ vim.pack.add({
   { src = "https://github.com/neovim/nvim-lspconfig" },
 })
 
+-- Notes:
+--   rust is handled by lua/plugins/rustaceanvim.lua
+--   keymaps are defined in lua/core/autocmds.lua:LspAttach
+
+-- Lua
 vim.lsp.config("lua_ls", {
-  settings = {
-    Lua = {
-      runtime = { version = "LuaJIT" },
-      diagnostics = { globals = { "vim" } },
+  on_init = function(client)
+    client.server_capabilities.documentFormattingProvider = false
+
+    if client.workspace_folders then
+      local path = client.workspace_folders[1].name
+      if path ~= vim.fn.expand("~/dev/projects/nvim") and (vim.uv.fs_stat(path .. "/.luarc.json") or vim.uv.fs_stat(path .. "/.luarc.jsonc")) then
+        return
+      end
+    end
+
+    client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua, {
+      runtime = {
+        version = "LuaJIT",
+        path = { "lua/?.lua", "lua/?/init.lua" },
+      },
       workspace = {
         checkThirdParty = false,
         library = {
           vim.env.VIMRUNTIME,
+          vim.api.nvim_get_runtime_file("lua/lspconfig", false)[1],
+          "${3rd}/luv/library",
+          "${3rd}/busted/library",
         },
       },
+    })
+  end,
+  settings = {
+    Lua = {
+      format = { enable = false },
     },
   },
 })
+vim.lsp.enable("lua_ls")
+vim.lsp.enable("stylua")
 
+-- Python
 local py_base = {
   capabilities = {
     offsetEncoding = { "utf-16" },
@@ -61,12 +88,46 @@ vim.lsp.config(
     end,
   })
 )
-
-vim.lsp.enable("lua_ls")
 vim.lsp.enable("basedpyright")
 vim.lsp.enable("ruff")
+
+-- C/C++
+vim.lsp.config("clangd", {
+  cmd = { "clangd", "--background-index", "--clang-tidy", "--query-driver=/nix/store/*/bin/clang++", "--log=verbose" },
+})
 vim.lsp.enable("clangd")
 vim.lsp.enable("cmake")
+
+-- Nix
+local flake_dir = "/Users/dlond/dev/projects/system-flakes/"
+local flake_expr = string.format('(builtins.getFlake "path:%s" )', flake_dir)
+
+vim.lsp.config("nixd", {
+  cmd = { "nixd" },
+  filetypes = { "nix" },
+  root_markers = { "flake.nix", ".git" },
+  settings = {
+    nixd = {
+      formatting = {
+        command = { "alejandra" },
+      },
+      nixpkgs = {
+        expr = string.format("import %s.inputs.nixpkgs { }", flake_expr),
+      },
+      options = {
+        nixos = {
+          expr = string.format("%s.nixosConfigurations.mbp.options", flake_expr),
+        },
+        home_manager = {
+          expr = string.format('%s.homeConfigurations."dlond@mbp".options', flake_expr),
+        },
+        darwin = {
+          expr = string.format("%s.darwinConfigurations.mbp.options", flake_expr),
+        },
+      },
+    },
+  },
+})
 vim.lsp.enable("nixd")
 
 vim.diagnostic.config({
@@ -76,5 +137,3 @@ vim.diagnostic.config({
   },
   severity_sort = true,
 })
-
-

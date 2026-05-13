@@ -90,25 +90,25 @@ require("mini.git").setup()
 require("mini.icons").setup()
 local ministatusline = require("mini.statusline")
 ministatusline.setup({
-    content = {
+  content = {
     active = function()
       local mode, mode_hl = ministatusline.section_mode({ trunc_width = 120 })
-      local git           = ministatusline.section_git({ trunc_width = 40 })
-      local diagnostics   = ministatusline.section_diagnostics({ trunc_width = 75 })
-      local lsp           = ministatusline.section_lsp({ trunc_width = 75 })
-      local filename      = ministatusline.section_filename({ trunc_width = 140 })
-      local fileinfo      = ministatusline.section_fileinfo({ trunc_width = 120 })
-      local location      = ministatusline.section_location({ trunc_width = math.huge,  })
-      local search        = ministatusline.section_searchcount({ trunc_width = 75 })
+      local git = ministatusline.section_git({ trunc_width = 40 })
+      local diagnostics = ministatusline.section_diagnostics({ trunc_width = 75 })
+      local lsp = ministatusline.section_lsp({ trunc_width = 75 })
+      local filename = ministatusline.section_filename({ trunc_width = 140 })
+      local fileinfo = ministatusline.section_fileinfo({ trunc_width = 120 })
+      local location = ministatusline.section_location({ trunc_width = math.huge })
+      local search = ministatusline.section_searchcount({ trunc_width = 75 })
 
       return ministatusline.combine_groups({
-        { hl = mode_hl,                  strings = { mode } },
-        { hl = 'MiniStatuslineDevinfo',  strings = { git, diagnostics, lsp } },
-        '%<', -- Mark general truncate point
-        { hl = 'MiniStatuslineFilename', strings = { filename } },
-        '%=', -- End left alignment
-        { hl = 'MiniStatuslineFileinfo', strings = { fileinfo } },
-        { hl = mode_hl,                  strings = { search, location } },
+        { hl = mode_hl, strings = { mode } },
+        { hl = "MiniStatuslineDevinfo", strings = { git, diagnostics, lsp } },
+        "%<", -- Mark general truncate point
+        { hl = "MiniStatuslineFilename", strings = { filename } },
+        "%=", -- End left alignment
+        { hl = "MiniStatuslineFileinfo", strings = { fileinfo } },
+        { hl = mode_hl, strings = { search, location } },
       })
     end,
     inactive = nil,

@@ -34,14 +34,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
       end, "toggle hints")
     end
 
-    if not client:supports_method("textDocument/willSaveWaitUntil") and client:supports_method("textDocument/formatting") then
-      vim.api.nvim_create_autocmd("BufWritePre", {
-        group = vim.api.nvim_create_augroup("LspFormat", { clear = true }),
-        callback = function()
-          vim.lsp.buf.format({ bufnr = ev.buf, id = client.id, async = false, timeout_ms = 1000 })
-        end,
-      })
-    end
+    -- if not client:supports_method("textDocument/willSaveWaitUntil") and client:supports_method("textDocument/formatting") then
+    --   vim.api.nvim_create_autocmd("BufWritePre", {
+    --     group = vim.api.nvim_create_augroup("LspFormat", { clear = true }),
+    --     callback = function()
+    --       vim.lsp.buf.format({ bufnr = ev.buf, id = client.id, async = false, timeout_ms = 1000 })
+    --     end,
+    --   })
+    -- end
 
     -- keymaps
     --   prefix <leader>l instead of default gr
@@ -60,7 +60,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       MiniExtra.pickers.lsp({ scope = "document_symbol" })
     end, "symbols")
 
-    map({ "n", "x" }, "<leader>lf", vim.lsp.buf.format, "format")
+    -- map({ "n", "x" }, "<leader>lf", vim.lsp.buf.format, "format")
     -- other pickers
     map("n", "<leader>dd", function()
       MiniExtra.pickers.diagnostic({ scope = "all" })

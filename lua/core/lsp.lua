@@ -130,6 +130,28 @@ vim.lsp.config("nixd", {
 })
 vim.lsp.enable("nixd")
 
+-- LaTeX
+vim.lsp.config("texlab", {
+  settings = {
+    texlab = {
+      build = {
+        executable = "latexmk",
+        args = { "-pdf", "-interaction=nonstopmode", "-synctex=1", "%f" },
+        onSave = true,
+      },
+      forwardSearch = {
+        executable = "displayline",
+        args = { "%l", "%p", "%f" },
+      },
+      chktex = {
+        onOpenAndSave = true,
+        onEdit = false,
+      },
+    },
+  },
+})
+vim.lsp.enable("texlab")
+
 vim.diagnostic.config({
   virtual_text = false,
   virtual_lines = {

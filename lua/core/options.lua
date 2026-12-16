@@ -5,6 +5,15 @@ vim.g.python3_host_prog = "/Users/dlond/.local/share/python/base/.venv/bin/pytho
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_ruby_provider = 0
 
+vim.g.vimtex_view_method = "skim"
+vim.g.vimtex_view_skim_async = 1
+vim.g.vimtex_view_skim_activate = 1
+vim.g.vimtex_compiler_method = "latexmk"
+vim.g.vimtex_quickfix_ignore_filters = {
+  "Underfull \\hbox",
+  "Overfull \\hbox",
+}
+
 -- Set based on your font installation
 vim.g.have_nerd_font = true
 

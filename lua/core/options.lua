@@ -33,6 +33,16 @@ vim.opt.clipboard = "unnamedplus"
 -- vim.opt.smartindent = true
 -- vim.opt.autoindent = true
 
+-- Soft wraps
+vim.opt.textwidth = 0
+vim.opt.wrapmargin = 0
+vim.opt.wrap = true
+vim.opt.linebreak = true
+vim.opt.breakindent = true
+-- vim.opt.columns = 80
+vim.keymap.set("n", "j", "gj", { noremap = true })
+vim.keymap.set("n", "k", "gk", { noremap = true })
+
 -- Tabstops
 vim.opt.expandtab = true
 vim.opt.tabstop = 2

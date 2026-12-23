@@ -24,13 +24,13 @@ function M.open(cmd)
     local width = math.floor(vim.o.columns * 0.8)
     local height = math.floor(vim.o.lines * 0.8)
     win = vim.api.nvim_open_win(buf, true, {
-      relative = 'editor',
+      relative = "editor",
       width = width,
       height = height,
       col = math.floor((vim.o.columns - width) / 2),
       row = math.floor((vim.o.lines - height) / 2),
-      style = 'minimal',
-      border = 'rounded',
+      style = "minimal",
+      border = "rounded",
     })
   end
 
@@ -42,16 +42,16 @@ function M.open(cmd)
 
   -- Send command if provided
   if cmd then
-    vim.api.nvim_chan_send(chan, cmd .. '\n')
+    vim.api.nvim_chan_send(chan, cmd .. "\n")
   end
 
   vim.cmd.startinsert()
 end
 
 function M.send(cmd)
-  if chan then
-    M.open(cmd)
-  end
+  -- Open (starting the terminal if needed) even when no channel exists yet,
+  -- otherwise the command is silently dropped.
+  M.open(cmd)
 end
 
 function M.reset()

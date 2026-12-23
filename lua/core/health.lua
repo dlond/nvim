@@ -17,6 +17,7 @@ local check_version = function()
 end
 
 local check_external_reqs = function()
+  vim.health.start("External Requirements")
   -- Basic utils
   for _, exe in ipairs({ "git", "make", "unzip" }) do
     local is_executable = vim.fn.executable(exe) == 1
@@ -33,7 +34,7 @@ local check_external_reqs = function()
     if is_executable then
       vim.health.ok(string.format("Found search tool: '%s'", exe))
     else
-      vim.health.warn(string.format("Could not find search tool: '%s' (required for Telescope)", exe))
+      vim.health.warn(string.format("Could not find search tool: '%s' (required for mini.pick)", exe))
     end
   end
 end
@@ -42,7 +43,7 @@ local check_lsp_servers = function()
   -- Check for LSP servers installed via Nix
   local servers = {
     { name = "clangd", desc = "C/C++ language server" },
-    { name = "pyright", desc = "Python language server" },
+    { name = "basedpyright", desc = "Python language server" },
     { name = "ruff", desc = "Python linter/formatter" },
     { name = "nixd", desc = "Nix language server" },
     { name = "texlab", desc = "LaTeX language server" },
@@ -66,6 +67,9 @@ local check_formatters = function()
     { name = "stylua", filetype = "lua" },
     { name = "clang-format", filetype = "c/cpp" },
     { name = "alejandra", filetype = "nix" },
+    { name = "tex-fmt", filetype = "tex" },
+    { name = "cmake-format", filetype = "cmake" },
+    { name = "ruff", filetype = "python" },
   }
 
   vim.health.start("Formatters (via Nix/Home Manager)")
@@ -96,4 +100,3 @@ All language servers and formatters should be installed via Nix/Home Manager.]])
 end
 
 return M
-

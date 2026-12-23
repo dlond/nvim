@@ -79,7 +79,7 @@ miniclue.setup({
       col = "auto",
     },
     scroll_down = "<C-n>",
-    scroll_up = "<C-p",
+    scroll_up = "<C-p>",
   },
 })
 
